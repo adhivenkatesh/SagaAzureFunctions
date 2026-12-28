@@ -1,0 +1,19 @@
+{
+  "UserConfig": {
+    "NamespaceConfig": [
+      {
+        "Type": "EventHub",
+        "Name": "emulatorNs1",
+        "Entities": [
+          { "Name": "order-created", "PartitionCount": 2, "ConsumerGroups": [] },
+          { "Name": "payment-processed", "PartitionCount": 2, "ConsumerGroups": [] },
+          { "Name": "payment-failed", "PartitionCount": 2, "ConsumerGroups": [] },
+          { "Name": "stock-reserved", "PartitionCount": 2, "ConsumerGroups": [] },
+          { "Name": "stock-failed-order", "PartitionCount": 2, "ConsumerGroups": [] },
+          { "Name": "stock-failed-payment", "PartitionCount": 2, "ConsumerGroups": [] }
+        ]
+      }
+    ],
+    "LoggingConfig": { "Type": "File" }
+  }
+}

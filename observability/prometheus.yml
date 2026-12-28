@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'saga-azure-functions'
+    metrics_path: '/api/metrics'
+    static_configs:
+      - targets:
+          - 'orderfunctions:80'
+          - 'paymentfunctions:80'
+          - 'inventoryfunctions:80'
