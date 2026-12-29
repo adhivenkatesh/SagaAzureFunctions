@@ -38,3 +38,27 @@ Instead of a central orchestrator, independent microservices react to immutable 
 
 - **Create Order (Happy Path):** `POST /api/orders` -> `{"productId":"LAPTOP","quantity":1,"amount":500}` (`202 Accepted` -> `"Confirmed"`)
 - **Trigger Rollback:** `POST /api/orders` -> `{"productId":"LAPTOP","quantity":50,"amount":500}` (`202 Accepted` -> `"Cancelled"` + `"Refunded"`)
+
+---
+
+## Container Deployment Guide (Azure Container Apps)
+
+1. Push images automatically via `.github/workflows/docker-cicd.yml` to Docker Hub (`saga-azure-order-functions`, `saga-azure-payment-functions`, `saga-azure-inventory-functions`).
+2. In **Azure Portal -> Container Apps -> Create**, select **Docker Hub (Public)** and enter `adhivenkatesh/saga-azure-<service>:latest`.
+3. Enable **Ingress (Port 80)** on `order-functions`, configure `EventHubConnection`, `PostgresConnection`, and `AzureWebJobsStorage` environment variables across all 3 apps, and test `POST https://<app-fqdn>/api/orders`.
+
+---
+
+## Container Deployment Guide (Azure Container Apps)
+
+1. Push images automatically via `.github/workflows/docker-cicd.yml` to Docker Hub (`saga-azure-order-functions`, `saga-azure-payment-functions`, `saga-azure-inventory-functions`).
+2. In **Azure Portal -> Container Apps -> Create**, select **Docker Hub (Public)** and enter `adhivenkatesh/saga-azure-<service>:latest`.
+3. Enable **Ingress (Port 80)** on `order-functions`, configure `EventHubConnection`, `PostgresConnection`, and `AzureWebJobsStorage` environment variables across all 3 apps, and test `POST https://<app-fqdn>/api/orders`.
+
+---
+
+## Container Deployment Guide (Azure Container Apps)
+
+1. Push images automatically via `.github/workflows/docker-cicd.yml` to Docker Hub (`saga-azure-order-functions`, `saga-azure-payment-functions`, `saga-azure-inventory-functions`).
+2. In **Azure Portal -> Container Apps -> Create**, select **Docker Hub (Public)** and enter `adhivenkatesh/saga-azure-<service>:latest`.
+3. Enable **Ingress (Port 80)** on `order-functions`, configure `EventHubConnection`, `PostgresConnection`, and `AzureWebJobsStorage` environment variables across all 3 apps, and test `POST https://<app-fqdn>/api/orders`.
