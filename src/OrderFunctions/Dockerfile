@@ -1,9 +1,9 @@
-FROM https://microsoft.com AS build
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /src
 COPY . .
 RUN dotnet publish "src/OrderFunctions/OrderFunctions.csproj" -c Release -o /app/publish
 
-FROM https://microsoft.com
+FROM mcr.microsoft.com/azure-functions/dotnet-isolated:4-dotnet-isolated9.0
 ENV AzureWebJobsScriptRoot=/home/site/wwwroot \
     AzureFunctionsJobHost__Logging__Console__IsEnabled=true
 COPY --from=build /app/publish /home/site/wwwroot
